@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Тест: Кристаллические и аморфные тела • Уравнения состояния идеального газа (10 кл)</title>
+<style>
+  :root{
+    --bg:#0b1324;
+    --panel:#0f1a33;
+    --text:#d9f4ff;
+    --muted:#8eb6c9;
+    --accent:#22d3ee;      /* голубой-неон */
+    --accent2:#3b82f6;     /* синий-неон */
+    --danger:#ff5e7e;
+    --ok:#27e1a4;
+    --shadow: 0 0 18px rgba(34,211,238,.35), 0 0 48px rgba(59,130,246,.25);
+  }
+  *{box-sizing: border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(34,211,238,.08), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(59,130,246,.08), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    line-height:1.5;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:24px}
+
+  .card{
+    background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.00));
+    border:1px solid rgba(34,211,238,.18);
+    border-radius:18px;
+    padding:22px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(6px);
+  }
+
+  h1,h2,h3{margin:0 0 12px}
+  h1{
+    font-size:clamp(22px, 2.8vw, 32px);
+    color:var(--text);
+    text-shadow:0 0 20px rgba(34,211,238,.35);
+  }
+  .subtitle{color:var(--muted);margin-bottom:8px}
+
+  label{display:block;margin:10px 0 6px;color:var(--muted)}
+  input[type="text"], select, input[type="number"]{
+    width:100%;
+    padding:12px 14px;
+    border-radius:12px;
+    border:1px solid rgba(34,211,238,.25);
+    background:#0e1730;
+    color:var(--text);
+    outline:none;
+    transition:.2s border, .2s box-shadow;
+  }
+  input[type="text"]:focus, select:focus, input[type="number"]:focus{
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px rgba(34,211,238,.15);
+  }
+
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:720px){ .row{grid-template-columns:1fr} }
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    gap:8px;
+    padding:12px 16px;border-radius:14px;border:1px solid rgba(34,211,238,.3);
+    background: linear-gradient(180deg, rgba(34,211,238,.12), rgba(34,211,238,.05));
+    color:var(--text);
+    cursor:pointer;
+    user-select:none;
+    transition:.15s transform,.15s filter,.15s box-shadow,.15s opacity;
+    text-decoration:none;
+  }
+  .btn:hover{filter:brightness(1.08)}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{
+    border-color: rgba(34,211,238,.55);
+    box-shadow: 0 0 12px rgba(34,211,238,.25);
+  }
+  .btn.neon-enabled{
+    box-shadow: 0 0 18px rgba(34,211,238,.55), 0 0 28px rgba(59,130,246,.35);
+    border-color: var(--accent);
+  }
+  .btn[disabled]{opacity:.5;cursor:not-allowed;box-shadow:none;border-color:rgba(34,211,238,.15)}
+
+  .stack{display:flex;flex-wrap:wrap;gap:10px}
+  .center{display:flex;gap:12px;align-items:center;justify-content:center}
+  .spacer{height:10px}
+  .muted{color:var(--muted)}
+  .kicker{font-size:13px;letter-spacing:.06em;color:var(--accent);text-transform:uppercase}
+
+  .hidden{display:none !important}
+
+  /* Вопросы */
+  .q-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px}
+  .tag{font-size:12px;color:var(--accent);opacity:.9}
+  .timer{
+    font-variant-numeric: tabular-nums;
+    padding:6px 10px;border-radius:10px;border:1px solid rgba(34,211,238,.35);
+    background:#0e1730; box-shadow: inset 0 0 12px rgba(34,211,238,.1);
+  }
+  .progress{height:8px;background:#0c142b;border-radius:999px;overflow:hidden;margin:12px 0 16px;border:1px solid rgba(34,211,238,.15)}
+  .progress > div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 14px rgba(34,211,238,.45);width:0%}
+
+  .opt{
+    border:1px solid rgba(34,211,238,.28);
+    border-radius:14px;padding:12px 14px;margin:10px 0;
+    cursor:pointer;transition:.15s box-shadow,.15s border,.15s background;
+    background:#0f1a33;
+  }
+  .opt:hover{border-color:var(--accent2)}
+  .opt.selected{
+    border-color:var(--accent);
+    box-shadow: 0 0 18px rgba(34,211,238,.55);
+    background: radial-gradient(400px 120px at 20% 20%, rgba(34,211,238,.08), transparent 60%), #0f1a33;
+  }
+
+  .note{font-size:13px;color:var(--muted)}
+  .danger{color:var(--danger)}
+  .ok{color:var(--ok)}
+  .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}
+
+  .footer{margin-top:18px;display:flex;gap:10px;justify-content:space-between;align-items:center}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Стартовый экран -->
+    <section id="screen-start" class="card">
+      <div class="kicker">Тест по физике • 10 класс</div>
+      <h1>Кристаллические и аморфные тела • Уравнения состояния идеального газа</h1>
+      <div class="subtitle">Учитель физики: <b>Кунгозин Даулет Багдашұлы</b></div>
+
+      <div class="row">
+        <div>
+          <label>Фамилия Имя учащегося</label>
+          <input id="fio" type="text" placeholder="Введите ФИ..." autocomplete="name" />
+        </div>
+        <div>
+          <label>Класс</label>
+          <select id="klass">
+            <option value="">Выберите класс</option>
+            <option>10Б</option><option>10Г</option><option>10Д</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Вариант</label>
+          <select id="variant">
+            <option value="">Выберите вариант</option>
+            <option value="1">Вариант 1</option>
+            <option value="2">Вариант 2</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="spacer"></div>
+      <div class="note">После начала теста возврат к предыдущим вопросам недоступен. На каждый вопрос отводится <b>1,5 минуты</b>. Смена вкладки или сворачивание окна приведёт к завершению попытки.</div>
+      <div class="spacer"></div>
+      <div class="center">
+        <button id="to-disclaimer" class="btn primary" disabled>Продолжить</button>
+      </div>
+    </section>
+
+    <!-- Дисклеймер -->
+    <section id="screen-disclaimer" class="card hidden">
+      <h2>Дисклеймер</h2>
+      <p class="muted">
+        Во время прохождения теста нельзя сворачивать окно, переключаться на другие вкладки/приложения, обновлять страницу
+        или уходить назад. Любой из этих действий считается нарушением и <b class="danger">автоматически завершит</b> вашу попытку.
+      </p>
+      <ul class="muted">
+        <li>1 попытка учитывается даже при автозавершении.</li>
+        <li>Правильные/неправильные ответы в процессе не отображаются.</li>
+        <li>По истечении времени вопрос автоматически переключается на следующий.</li>
+      </ul>
+      <div class="center">
+        <button id="start-test" class="btn primary neon-enabled">Начать тест</button>
+      </div>
+    </section>
+
+    <!-- Экран вопроса -->
+    <section id="screen-quiz" class="card hidden">
+      <div class="q-head">
+        <div>
+          <div class="tag mono">Вопрос <span id="q-num">1</span> / 10</div>
+          <h3 id="q-title"></h3>
+        </div>
+        <div class="timer mono" id="timer">01:30</div>
+      </div>
+      <div class="progress"><div id="progress-bar"></div></div>
+
+      <div id="q-body"></div>
+
+      <div class="footer">
+        <div class="note">Ответ фиксируется при нажатии «Далее» или при окончании времени.</div>
+        <button id="next-btn" class="btn primary" disabled>Далее</button>
+      </div>
+    </section>
+
+    <!-- Итоги -->
+    <section id="screen-result" class="card hidden">
+      <h2>Результаты</h2>
+      <p class="muted">Попытка завершена.</p>
+      <div id="result-block"></div>
+      <div class="spacer"></div>
+      <div class="stack">
+        <button id="restart" class="btn">Пройти ещё раз</button>
+      </div>
+    </section>
+  </div>
+
+<script>
+/* =======================
+    ДАННЫЕ ВОПРОСОВ
+   ======================= */
+
+const VARIANTS = {
+  1: [
+    // 1–8: тестовые, 9–10: численные без единиц
+    { type:'mcq', q:'Кристаллические тела отличаются от аморфных тем, что...', opts:[
+      'имеют изотропные физические свойства',
+      'имеют дальний порядок в расположении частиц (кристаллическую решётку)',
+      'не имеют чёткой температуры плавления',
+      'всегда являются проводниками'
+    ], correct:1 },
+    { type:'mcq', q:'Пример аморфного тела:', opts:[
+      'Кварц (кварцевый кристалл)',
+      'Алмаз',
+      'Стекло',
+      'Соль поваренная (NaCl кристалл)'
+    ], correct:2 },
+    { type:'mcq', q:'Анизотропия свойств характерна прежде всего для...', opts:[
+      'аморфных тел',
+      'кристаллических тел',
+      'газов',
+      'жидкостей'
+    ], correct:1 },
+    { type:'mcq', q:'Для аморфных тел верно:', opts:[
+      'имеют строго определённую температуру плавления',
+      'диффузия отсутствует',
+      'долговременный порядок в расположении частиц',
+      'могут постепенно размягчаться при нагревании'
+    ], correct:3 },
+    { type:'mcq', q:'Уравнение состояния идеального газа (Мольная форма):', opts:[
+      'pV = νRT',
+      'p = ρ g h',
+      'F = kx',
+      'Q = mcΔt'
+    ], correct:0 },
+    { type:'mcq', q:'Изотермический процесс: верно утверждение', opts:[
+      'T = const, pV = const',
+      'p = const, V/T = const',
+      'V = const, p/T = const',
+      'ν = const, p/T = const'
+    ], correct:0 },
+    { type:'mcq', q:'Какой закон верен для изобарного процесса?', opts:[
+      'pV = const',
+      'V/T = const (закон Шарля)',
+      'p/T = const (закон Гей-Люссака)',
+      'pV/T = const'
+    ], correct:1 },
+    { type:'mcq', q:'Авогадро: при одинаковых T и p равные объёмы газов содержат...', opts:[
+      'равные массы',
+      'равные количества вещества',
+      'разное количество молекул',
+      'равное число молекул'
+    ], correct:3 },
+    { type:'num', q:'Идеальный газ: p = 100 кПа, V = 2 л, T = 300 K. Найдите ν по pV = νRT. Используйте R = 8.31. Ответ в моль (с двумя знаками после запятой).', answer:0.08, tol:0.02 },
+    { type:'num', q:'Изотерма: p₁ = 150 кПа, V₁ = 3 л; V₂ = 1.5 л. Найдите p₂ (кПа).', answer:300, tol:1 }
+  ],
+  2: [
+    { type:'mcq', q:'Какая из пар «вещество — тип тела» указана верно?', opts:[
+      'Сахар-песок — аморфное',
+      'Стекло — кристаллическое',
+      'Пластилин — аморфное',
+      'Базальт монокристалл — аморфное'
+    ], correct:2 },
+    { type:'mcq', q:'Резкая (определённая) температура плавления характерна для...', opts:[
+      'аморфных тел',
+      'кристаллических тел',
+      'газов',
+      'всех тел'
+    ], correct:1 },
+    { type:'mcq', q:'Что называется кристаллической решёткой?', opts:[
+      'Случайное расположение частиц',
+      'Периодическое расположение частиц в узлах',
+      'Плавление при любой температуре',
+      'Отсутствие формы'
+    ], correct:1 },
+    { type:'mcq', q:'Уравнение состояния идеального газа в универсальной форме:', opts:[
+      'pV = νRT',
+      'p = ρRT',
+      'p/T = const',
+      'V/T = const'
+    ], correct:0 },
+    { type:'mcq', q:'Изохорный процесс характеризуется...', opts:[
+      'V = const, p/T = const',
+      'p = const, V/T = const',
+      'T = const, pV = const',
+      'ν = const, pV/T = const'
+    ], correct:0 },
+    { type:'mcq', q:'Какая величина НЕ входит в pV = νRT?', opts:[
+      'Давление p',
+      'Плотность ρ',
+      'Объём V',
+      'Температура T'
+    ], correct:1 },
+    { type:'mcq', q:'Пример анизотропного свойства кристалла:', opts:[
+      'Теплопроводность одинакова по всем направлениям',
+      'Прочность зависит от направления',
+      'Масса зависит от положения',
+      'Плотность меняется со временем'
+    ], correct:1 },
+    { type:'mcq', q:'Для аморфных тел верно утверждение:', opts:[
+      'Имеют дальний порядок в расположении частиц',
+      'Имеют чёткий фазовый переход при плавлении',
+      'Обладают изотропией свойств',
+      'Всегда прозрачны'
+    ], correct:2 },
+    { type:'num', q:'p = ? (кПа): ν = 0.5 моль, T = 400 K, V = 5 л. Используйте pV = νRT, R = 8.31, V в м³. Ответ в кПа с одной десятичной.', answer:332.4, tol:1 },
+    { type:'num', q:'Найдите T (K): p = 101 кПа, V = 10 л, ν = 0.40 моль, R = 8.31. Округлите до целого.', answer:304, tol:2 }
+  ]
+};
+
+/* =======================
+    СОСТОЯНИЕ И ЛОГИКА
+   ======================= */
+
+const $ = sel => document.querySelector(sel);
+const startScreen = $('#screen-start');
+const disclaimerScreen = $('#screen-disclaimer');
+const quizScreen = $('#screen-quiz');
+const resultScreen = $('#screen-result');
+
+const fioEl = $('#fio');
+const klassEl = $('#klass');
+const variantEl = $('#variant');
+const toDisclaimerBtn = $('#to-disclaimer');
+
+const startBtn = $('#start-test');
+const qNumEl = $('#q-num');
+const qTitleEl = $('#q-title');
+const qBodyEl = $('#q-body');
+const nextBtn = $('#next-btn');
+const timerEl = $('#timer');
+const progressBar = $('#progress-bar');
+const resultBlock = $('#result-block');
+const restartBtn = $('#restart');
+
+let state = {
+  fio:'', klass:'', variant:'', questions:[],
+  index:0, // номер текущего вопроса
+  answers:[], // сохранённые ответы
+  timer:null, timeLeft:90, // секунд на вопрос
+  running:false, attemptId:null
+};
+
+function setScreen(id){
+  [startScreen, disclaimerScreen, quizScreen, resultScreen].forEach(sec=>{
+    sec.classList.add('hidden');
+  });
+  id.classList.remove('hidden');
+}
+
+function validateStart(){
+  const ok = fioEl.value.trim().length>1 && klassEl.value && variantEl.value;
+  toDisclaimerBtn.disabled = !ok;
+  toDisclaimerBtn.classList.toggle('neon-enabled', ok);
+}
+
+[fioEl, klassEl, variantEl].forEach(el=>el.addEventListener('input', validateStart));
+
+toDisclaimerBtn.addEventListener('click', ()=>{
+  state.fio = fioEl.value.trim();
+  state.klass = klassEl.value;
+  state.variant = variantEl.value;
+  setScreen(disclaimerScreen);
+});
+
+startBtn.addEventListener('click', ()=>{
+  beginAttempt();
+  loadVariant(+state.variant);
+  setScreen(quizScreen);
+  renderQuestion();
+  startTimer();
+});
+
+restartBtn.addEventListener('click', ()=>{
+  // Сброс к старту, поля остаются для удобства
+  state = { fio:'', klass:'', variant:'', questions:[], index:0, answers:[], timer:null, timeLeft:90, running:false, attemptId:null };
+  $('#timer').textContent = '01:30';
+  $('#progress-bar').style.width = '0%';
+  qBodyEl.innerHTML = '';
+  validateStart();
+  setScreen(startScreen);
+});
+
+function beginAttempt(){
+  state.running = true;
+  state.attemptId = Date.now();
+  // учёт попыток по ключу ученика и варианту
+  const key = attemptKey();
+  const n = +localStorage.getItem(key) || 0;
+  localStorage.setItem(key, String(n+1));
+}
+
+function attemptKey(){
+  const who = (fioEl.value.trim() || 'unknown') + '|' + (klassEl.value || '-') + '|' + (variantEl.value || '-');
+  return 'attempts:'+who;
+}
+
+function getAttemptNumber(){
+  return +localStorage.getItem(attemptKey()) || 1;
+}
+
+function loadVariant(v){
+  state.questions = VARIANTS[v].map(x=>({...x}));
+}
+
+function renderQuestion(){
+  const q = state.questions[state.index];
+  qNumEl.textContent = state.index+1;
+  qTitleEl.textContent = q.q;
+  nextBtn.disabled = true;
+  nextBtn.classList.remove('neon-enabled');
+  qBodyEl.innerHTML = '';
+
+  // прогресс
+  progressBar.style.width = ((state.index)/state.questions.length*100)+'%';
+
+  if(q.type === 'mcq'){
+    q.opts.forEach((opt,i)=>{
+      const div = document.createElement('div');
+      div.className = 'opt';
+      div.tabIndex = 0;
+      div.innerHTML = `<span class="mono">${String.fromCharCode(65+i)}.</span> ${opt}`;
+      div.addEventListener('click', ()=>selectOption(i, div));
+      div.addEventListener('keydown', (e)=>{ if(e.key==='Enter'||e.key===' ') { e.preventDefault(); selectOption(i, div);} });
+      qBodyEl.appendChild(div);
+    });
+  }else{
+    const lab = document.createElement('label');
+    lab.textContent = 'Ответ (число без единиц):';
+    const inp = document.createElement('input');
+    inp.type = 'number';
+    inp.inputMode = 'decimal';
+    inp.placeholder = 'Введите число...';
+    inp.addEventListener('input', ()=>{
+      const has = inp.value.trim().length>0;
+      nextBtn.disabled = !has;
+      nextBtn.classList.toggle('neon-enabled', has);
+    });
+    qBodyEl.appendChild(lab);
+    qBodyEl.appendChild(inp);
+  }
+}
+
+function selectOption(idx, el){
+  // сброс подсветки
+  [...qBodyEl.querySelectorAll('.opt')].forEach(x=>x.classList.remove('selected'));
+  el.classList.add('selected');
+  nextBtn.disabled = false;
+  nextBtn.classList.add('neon-enabled');
+}
+
+function startTimer(){
+  clearInterval(state.timer);
+  state.timeLeft = 90; // 1.5 минуты
+  updateTimerText();
+  state.timer = setInterval(()=>{
+    state.timeLeft--;
+    updateTimerText();
+    if(state.timeLeft<=0){
+      clearInterval(state.timer);
+      // авто-переход без ответа
+      saveAnswerAuto();
+      goNext();
+    }
+  },1000);
+}
+
+function updateTimerText(){
+  const m = Math.floor(state.timeLeft/60).toString().padStart(2,'0');
+  const s = (state.timeLeft%60).toString().padStart(2,'0');
+  timerEl.textContent = `${m}:${s}`;
+}
+
+function saveAnswerAuto(){
+  const q = state.questions[state.index];
+  if(q.type==='mcq'){
+    // если не выбрано — сохраняем как null
+    state.answers[state.index] = null;
+  }else{
+    const val = qBodyEl.querySelector('input[type="number"]').value.trim();
+    state.answers[state.index] = val==='' ? null : Number(val);
+  }
+}
+
+function saveAnswerManual(){
+  const q = state.questions[state.index];
+  if(q.type==='mcq'){
+    const selected = [...qBodyEl.querySelectorAll('.opt')].findIndex(x=>x.classList.contains('selected'));
+    state.answers[state.index] = selected;
+  }else{
+    const val = qBodyEl.querySelector('input[type="number"]').value.trim();
+    state.answers[state.index] = val==='' ? null : Number(val);
+  }
+}
+
+nextBtn.addEventListener('click', ()=>{
+  saveAnswerManual();
+  goNext();
+});
+
+function goNext(){
+  clearInterval(state.timer);
+  // следующий или итог
+  if(state.index < state.questions.length-1){
+    state.index++;
+    renderQuestion();
+    startTimer();
+  }else{
+    finishTest();
+  }
+}
+
+function scoreTest(){
+  let score = 0;
+  state.questions.forEach((q, i)=>{
+    const a = state.answers[i];
+    if(q.type==='mcq'){
+      if(a===q.correct) score++;
+    }else{
+      if(typeof a === 'number' && isFinite(a)){
+        const diff = Math.abs(a - q.answer);
+        const ok = diff <= (q.tol ?? 0);
+        if(ok) score++;
+      }
+    }
+  });
+  return score;
+}
+
+function finishTest(reason='normal'){
+  state.running = false;
+  clearInterval(state.timer);
+  // заполняем финальный прогресс
+  progressBar.style.width = '100%';
+
+  const pts = scoreTest();
+  const att = getAttemptNumber();
+
+  const reasonText = reason==='cheat'
+    ? `<div class="danger">Попытка завершена автоматически из-за сворачивания/переключения окна.</div>`
+    : ``;
+
+  resultBlock.innerHTML = `
+    ${reasonText}
+    <div class="card" style="margin-top:10px">
+      <div class="row">
+        <div>
+          <div class="muted">ФИ учащегося</div>
+          <div class="mono">${escapeHtml(state.fio)}</div>
+        </div>
+        <div>
+          <div class="muted">Класс</div>
+          <div class="mono">${escapeHtml(state.klass)}</div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <div>
+          <div class="muted">Вариант</div>
+          <div class="mono">Вариант ${state.variant}</div>
+        </div>
+        <div>
+          <div class="muted">Баллы</div>
+          <div class="mono">${pts} / ${state.questions.length}</div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <div>
+          <div class="muted">Попытка №</div>
+          <div class="mono">${att}</div>
+        </div>
+        <div>
+          <div class="muted">Время</div>
+          <div class="mono">${new Date().toLocaleString()}</div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  setScreen(resultScreen);
+}
+
+// Античитинг: сворачивание/переключение вкладки/окна
+function handleBlur(){
+  if(state.running){
+    finishTest('cheat');
+  }
+}
+document.addEventListener('visibilitychange', ()=>{
+  if(document.hidden) handleBlur();
+});
+window.addEventListener('blur', handleBlur);
+
+// утилиты
+function escapeHtml(s){
+  return s.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+// при загрузке
+validateStart();
+
+</script>
+</body>
+</html>
